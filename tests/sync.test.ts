@@ -45,7 +45,7 @@ function syncedAt(rev: string) {
 
 beforeEach(() => {
   localStorage.clear();
-  window.history.replaceState(null, '', '/personal-vault/');
+  window.history.replaceState(null, '', '/safebox/');
   fake = new FakeDropbox();
   vi.stubGlobal('fetch', vi.fn(fake.fetch));
 });
@@ -88,7 +88,7 @@ describe('sign-in redirect (PKCE, offline access)', () => {
     expect(url.searchParams.get('response_type')).toBe('code');
     expect(url.searchParams.get('token_access_type')).toBe('offline');
     expect(url.searchParams.get('code_challenge_method')).toBe('S256');
-    expect(url.searchParams.get('redirect_uri')).toBe('http://localhost:5173/personal-vault/');
+    expect(url.searchParams.get('redirect_uri')).toBe('http://localhost:5173/safebox/');
     expect(url.searchParams.has('client_secret')).toBe(false);
 
     const pending = JSON.parse(localStorage.getItem('myvault-dropbox-pkce') ?? '{}');
@@ -104,7 +104,7 @@ describe('sign-in redirect (PKCE, offline access)', () => {
     const state = new URL(navigate.mock.calls[0][0]).searchParams.get('state');
 
     // Dropbox sends the browser back to the app (a fresh page load).
-    window.history.replaceState(null, '', `/personal-vault/?code=good-code&state=${state}`);
+    window.history.replaceState(null, '', `/safebox/?code=good-code&state=${state}`);
     ({ store, auth, vault } = await load());
     await store.getState().start();
 
@@ -124,7 +124,7 @@ describe('sign-in redirect (PKCE, offline access)', () => {
   });
 
   it('rejects a callback whose state does not match', async () => {
-    window.history.replaceState(null, '', '/personal-vault/?code=good-code&state=forged');
+    window.history.replaceState(null, '', '/safebox/?code=good-code&state=forged');
     const { store, auth } = await load();
     await store.getState().start();
     expect(auth.readStoredAuth()).toBeNull();

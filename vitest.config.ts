@@ -1,11 +1,11 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  base: '/personal-vault/',
+  base: '/safebox/',
   test: {
     environment: 'jsdom',
     environmentOptions: {
-      jsdom: { url: 'http://localhost:5173/personal-vault/', pretendToBeVisual: true },
+      jsdom: { url: 'http://localhost:5173/safebox/', pretendToBeVisual: true },
     },
     include: ['tests/**/*.test.ts'],
     setupFiles: ['tests/setup.ts'],

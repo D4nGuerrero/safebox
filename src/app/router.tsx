@@ -11,6 +11,6 @@ export const router = createBrowserRouter(
     },
   ],
   {
-    basename: "/personal-vault",
+    basename: "/safebox",
   },
 );

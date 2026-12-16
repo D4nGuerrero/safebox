@@ -71,7 +71,7 @@ export function isDropboxConfigured(): boolean {
   return Boolean(key) && key !== PLACEHOLDER_APP_KEY;
 }
 
-/** https://dannyg.dev/personal-vault/ in production, http://localhost:5173/personal-vault/ in dev. */
+/** https://dannyg.dev/safebox/ in production, http://localhost:5173/safebox/ in dev. */
 export function getRedirectUri(): string {
   return new URL(import.meta.env.BASE_URL || '/', window.location.origin).href;
 }

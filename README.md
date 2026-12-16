@@ -41,7 +41,7 @@ npm run lint
 
 1. Create an app at https://www.dropbox.com/developers/apps: **Scoped access**, **App folder**.
 2. Permissions tab: tick `files.metadata.read`, `files.content.read`, `files.content.write` (plus the default `account_info.read`), then **Submit**.
-3. Settings tab > OAuth 2 > Redirect URIs: add `https://dannyg.dev/personal-vault/` and `http://localhost:5173/personal-vault/`. Leave "Allow public clients (Implicit Grant & PKCE)" set to **Allow**.
+3. Settings tab > OAuth 2 > Redirect URIs: add `https://dannyg.dev/safebox/` and `http://localhost:5173/safebox/`. Leave "Allow public clients (Implicit Grant & PKCE)" set to **Allow**.
 4. Copy the **App key** (never the app secret; it is not used).
 
 ## Environment variables
@@ -78,10 +78,10 @@ npm test
 
 This project is set up for static hosting with Vite:
 
-- `vite.config.ts` uses `base: './'`
-- the app currently uses a React Router basename of `/personal-vault`
+- `vite.config.ts` uses `base: '/safebox/'`
+- the app currently uses a React Router basename of `/safebox`
 
-Before deploying, make sure the router basename matches the actual GitHub Pages repository path. If your repo name is different, update [`src/app/router.tsx`](C:\Users\danny\Dancuments\Code\Projects\License Plates\src\app\router.tsx:14).
+Before deploying, make sure the router basename matches the actual GitHub Pages repository path. If your repo name is different, update [`src/app/router.tsx`](src/app/router.tsx).
 
 Typical deploy flow:
 
