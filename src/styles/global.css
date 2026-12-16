@@ -1734,3 +1734,93 @@ button {
     grid-column: 1 / -1;
   }
 }
+
+/* ========================================================================== SafeBox logo */
+.safebox-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+}
+
+.safebox-logo svg {
+  display: block;
+  width: auto;
+}
+
+.safebox-logo-logo svg {
+  height: 32px;
+}
+
+.safebox-logo-icon svg {
+  height: 32px;
+}
+
+/* ========================================================================== Plate copy */
+.plate-copy-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.plate-copy {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.plate-copy:active {
+  transform: scale(0.985);
+}
+
+.plate-copy:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.plate-copy-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 10, 9, 0.72);
+  color: #f7f5f0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  pointer-events: none;
+}
+
+.plate-copy:hover .plate-copy-badge,
+.plate-copy:focus-visible .plate-copy-badge,
+.plate-copy.is-copied .plate-copy-badge {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  /* Touch screens: keep a subtle hint visible since there is no hover. */
+  .plate-copy .plate-copy-badge {
+    opacity: 0.85;
+    transform: none;
+  }
+}

@@ -1,4 +1,4 @@
-# MyVault License Plates
+# SafeBox
 
 A React + Vite app for managing a personal vault of license plate information and related records, with Dropbox sync (no backend) and IndexedDB local caching.
 
@@ -124,3 +124,14 @@ public/assets/   Images and font assets
 - `legacy-index.html` is kept as a reference from the earlier single-file version
 - build artifacts like `dist/` and local env files are ignored by git
 
+
+## Branding and icons
+
+- **Logo:** `src/assets/safebox-logo.svg` (icon + "SafeBox" wordmark) and `src/assets/safebox-icon.svg` (icon only), traced from the SafeBox artwork. Both use `fill="currentColor"`, so the header logo follows the theme ink color (light on dark mode, dark on light mode). They are inlined by `src/components/brand/SafeBoxLogo.tsx`.
+- **Favicons** (icon only), in `public/`:
+  - `favicon.svg` switches with `prefers-color-scheme`: dark mark on light browser themes, white mark on dark ones.
+  - PNG fallbacks: `favicon-32.png` / `icon-192.png` (light theme) and `favicon-32-dark.png` / `icon-192-dark.png` (dark theme), picked with `media` attributes.
+  - `favicon.ico` (16/32/48, dark mark) and `apple-touch-icon.png` (180, dark mark on white).
+  - The old `public/assets/vault.svg` was a Font Awesome Pro icon and has been removed.
+- **Sync status icon:** the "Synced" state uses Lucide's `cloud-sync` icon from [lucide-react](https://lucide.dev/icons/cloud-sync) (ISC license), matching the rest of the UI's line icons.
+- **License plates:** pressing (or focusing and pressing Enter/Space on) a license plate copies its number to the clipboard. A hint above the entries says "Press on a license plate to copy".

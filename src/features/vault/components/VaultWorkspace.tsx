@@ -1,4 +1,4 @@
-import { Inbox, Lock, LogIn, Plus, Search, SearchX } from "lucide-react";
+import { Copy, Inbox, Lock, LogIn, Plus, Search, SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppHeader } from "../../../components/layout/AppHeader";
 import { Sidebar } from "../../../components/layout/Sidebar";
@@ -10,7 +10,7 @@ import { EntryModal } from "../../entries/components/EntryModal";
 import { useSyncStore } from "../../sync/useSyncStore";
 import { useVaultStore } from "../store/useVaultStore";
 import type { VaultCategory, VaultEntry } from "../types";
-import { categoryNameMap, createId, matchesEntryQuery } from "../utils";
+import { categoryNameMap, createId, isPlateCategory, matchesEntryQuery } from "../utils";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { EntryCard } from "./EntryCard";
 
@@ -40,6 +40,12 @@ export function VaultWorkspace() {
       activeCategoryId === "all" ? entries : entries.filter((entry) => entry.categoryId === activeCategoryId);
     return query.trim() ? byCategory.filter((entry) => matchesEntryQuery(entry, query.trim())) : byCategory;
   }, [activeCategoryId, entries, query]);
+
+  // Same condition EntryCard uses to decide whether to draw the plate graphic.
+  const hasPlates = filteredEntries.some((entry) => {
+    const category = categoryMap.get(entry.categoryId);
+    return Boolean(isPlateCategory(category) && entry.showPlate && entry.plateNumber);
+  });
 
   const activeCategory = activeCategoryId === "all" ? undefined : categoryMap.get(activeCategoryId);
 
@@ -207,6 +213,13 @@ export function VaultWorkspace() {
               </section>
             )
           ) : (
+            <>
+            {hasPlates ? (
+              <p className="plate-copy-hint">
+                <Copy aria-hidden size={14} strokeWidth={1.75} />
+                Press on a license plate to copy
+              </p>
+            ) : null}
             <div className="entry-grid">
               {filteredEntries.map((entry) => (
                 <EntryCard
@@ -223,6 +236,7 @@ export function VaultWorkspace() {
                 />
               ))}
             </div>
+            </>
           )}
         </main>
       </div>

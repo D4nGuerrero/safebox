@@ -103,7 +103,7 @@ export function EntryCard({ entry, category, showCategory, canEdit, leaving, onE
         </header>
 
         {showPlate ? (
-          <PlatePreview className="card-plate" plateImage={entry.plateImage} plateNumber={entry.plateNumber} />
+          <PlatePreview className="card-plate" copyable plateImage={entry.plateImage} plateNumber={entry.plateNumber} />
         ) : null}
 
         {entry.fields.length || entry.notes ? (

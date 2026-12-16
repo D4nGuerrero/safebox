@@ -1,5 +1,5 @@
 import {
-  CloudCheck,
+  CloudSync,
   CloudDownload,
   CloudOff,
   LoaderCircle,
@@ -8,18 +8,18 @@ import {
   LogOut,
   RefreshCw,
   TriangleAlert,
-  Vault,
   type LucideIcon,
 } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { useSyncStore, type SyncPhase } from '../../features/sync/useSyncStore';
 import { useDismiss } from '../ui/useDismiss';
+import { SafeBoxLogo } from '../brand/SafeBoxLogo';
 
 const STATUS: Record<SyncPhase, { label: string; short: string; icon: LucideIcon }> = {
   unconfigured: { label: 'Sync not set up', short: 'Not set up', icon: TriangleAlert },
   'signed-out': { label: 'Read-only', short: 'Read-only', icon: Lock },
   syncing: { label: 'Syncing…', short: 'Syncing', icon: LoaderCircle },
-  synced: { label: 'Synced', short: 'Synced', icon: CloudCheck },
+  synced: { label: 'Synced', short: 'Synced', icon: CloudSync },
   pulled: { label: 'Newer version pulled', short: 'Updated', icon: CloudDownload },
   offline: { label: 'Offline · read-only', short: 'Offline', icon: CloudOff },
   error: { label: 'Sync problem', short: 'Problem', icon: TriangleAlert },
@@ -117,11 +117,8 @@ export function AppHeader() {
   return (
     <header className="app-header">
       <div className="app-header-inner">
-        <a className="brand" href="./">
-          <span className="brand-mark">
-            <Vault aria-hidden size={18} strokeWidth={2} />
-          </span>
-          <span className="brand-name">MyVault</span>
+        <a aria-label="SafeBox home" className="brand" href="./">
+          <SafeBoxLogo />
         </a>
         <div className="header-actions">
           <SyncStatus />
