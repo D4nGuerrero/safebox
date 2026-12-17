@@ -22,6 +22,10 @@
     <meta name="apple-mobile-web-app-title" content="SafeBox" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <style>
+      html:has(#safebox-launch:not([hidden])), body:has(#safebox-launch:not([hidden])) {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+      }
       /* Inline so the splash paints before the app bundle and works offline. */
       html { background: #f7f5f0; }
       @media (prefers-color-scheme: dark) { html { background: #0b0a09; } }
@@ -34,6 +38,8 @@
         inset: 0;
         z-index: 2147483647;
         overflow: hidden;
+        overflow: clip;
+        overscroll-behavior: none;
         contain: paint;
         isolation: isolate;
         background: var(--launch-bg);
@@ -85,7 +91,7 @@
         mask-image: var(--key-mask);
       }
     </style>
-    <noscript><style>#safebox-launch { display: none; }</style></noscript>
+    <noscript><style>html, body { overflow: auto !important; } #safebox-launch { display: none; }</style></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </head>
   <body>
@@ -124,8 +130,10 @@
 
         function alignAndroidIcon() {
           if (!standalone || !/Android/.test(navigator.userAgent)) return;
-          var inset = Math.max(0, Math.min(48, screen.height - innerHeight));
-          splash.style.setProperty('--status-offset', inset / 2 + 'px');
+          // Center against the display, allowing for the bottom gesture strip.
+          var bars = Math.max(0, screen.height - innerHeight);
+          var bottom = Math.min(bars / 2, 14);
+          splash.style.setProperty('--status-offset', (bars / 2 - bottom) + 'px');
         }
         alignAndroidIcon();
 
