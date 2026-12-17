@@ -17,8 +17,6 @@ export function PlatePreview({
   className,
   copyable = false,
 }: PlatePreviewProps) {
-  const shellRef = useRef<HTMLDivElement | null>(null);
-  const [scale, setScale] = useState(1);
   const { left, right } = splitPlate(plateNumber);
   const pushToast = useSyncStore((state) => state.pushToast);
   const [copied, setCopied] = useState(false);
@@ -40,26 +38,10 @@ export function PlatePreview({
     }
   }
 
-  useEffect(() => {
-    const shell = shellRef.current;
-    if (!shell) return;
-
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      const width = entry.contentRect.width || 500;
-      setScale(width / 500);
-    });
-
-    resizeObserver.observe(shell);
-    return () => resizeObserver.disconnect();
-  }, []);
-
   const plate = (
-    <div
-      className={["plate-shell", className].filter(Boolean).join(" ")}
-      ref={shellRef}
-      style={{ height: `${235 * scale}px` }}
-    >
-      <div className="plate-canvas" style={{ transform: `scale(${scale})` }}>
+    <div className={["plate-shell", className].filter(Boolean).join(" ")}>
+      {/* Drawn at a fixed 500x235 and scaled to the shell's width in CSS (container units). */}
+      <div className="plate-canvas">
         <div
           className="plate-surface"
           style={{ backgroundImage: `url(assets/${plateImage})` }}

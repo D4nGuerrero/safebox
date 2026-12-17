@@ -738,8 +738,10 @@ button {
   pointer-events: none;
 }
 
+/* minmax(0, 1fr): the column may not grow past the card, so wide children can't push content out. */
 .entry-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   padding: var(--space-5);
   border-radius: var(--radius-xl);
@@ -1458,18 +1460,26 @@ button {
 }
 
 /* ========================================================================== Plate graphic */
+/* The plate is always drawn at 500x235 and scaled to whatever width the shell
+   gets, so it fits its card on every screen size. The shell is a size container;
+   the canvas scale is the shell width / 500. */
 .plate-shell {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  aspect-ratio: 500 / 235;
   overflow: hidden;
   border-radius: 16px;
   box-shadow: var(--shadow-sm);
   position: relative;
+  container-type: inline-size;
 }
 
 .plate-canvas {
   width: 500px;
   height: 235px;
   transform-origin: top left;
+  transform: scale(calc(100cqw / 500px));
 }
 
 .plate-surface {
@@ -1769,6 +1779,8 @@ button {
   position: relative;
   display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0;
   border: 0;
   border-radius: var(--radius-md);
